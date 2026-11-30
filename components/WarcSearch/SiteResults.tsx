@@ -87,10 +87,6 @@ function SiteResults({ siteUrl, records, anchorId }: SiteResultsProps) {
               </div>
             </div>
             <div className={styles.siteActions}>
-              <button className={styles.actionButton}>
-                <span>📊</span>
-                Timeline
-              </button>
               <a
                 href={bulk.href}
                 download={bulkDownloadName(siteUrl)}
@@ -113,14 +109,21 @@ function SiteResults({ siteUrl, records, anchorId }: SiteResultsProps) {
           </div>
 
           <div className={styles.timelineSection}>
-            <TimelineWidget records={records} />
+            <TimelineWidget records={records} title="Capture activity" />
           </div>
 
-          <div className={styles.recordsList}>
-            {records.map((record) => (
-              <WarcRecordItem key={record.recordId} record={record} />
-            ))}
-          </div>
+          <section className={styles.recordsSection} aria-label={`Capture records for ${siteUrl}`}>
+            <div className={styles.recordsHeading}>
+              <h4>Capture records</h4>
+              <span>{records.length} total</span>
+              <span className={styles.recordsHint}>Select a timeline bar to jump to a capture</span>
+            </div>
+            <div className={styles.recordsList}>
+              {records.map((record) => (
+                <WarcRecordItem key={record.recordId} record={record} />
+              ))}
+            </div>
+          </section>
         </div>
       </Window>
     </div>

@@ -1,9 +1,9 @@
 .resultsContainer {
-  margin-top: 64px;
+  margin-top: 36px;
 }
 
 .resultsHeader {
-  margin-bottom: 64px;
+  margin-bottom: 32px;
 }
 
 .resultsSummary {
@@ -55,7 +55,7 @@
 .resultsList {
   display: flex;
   flex-direction: column;
-  gap: 64px;
+  gap: 24px;
   contain: layout style;
 
   /* Keep below-the-fold site cards out of layout, paint, and accessibility work

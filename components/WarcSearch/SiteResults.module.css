@@ -1,5 +1,10 @@
 .siteContainer {
   margin-bottom: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-lg);
+  overflow: clip;
+  background: var(--window-bg);
+  box-shadow: var(--shadow-soft);
 
   /* Keep each archive window's layout and paint work local while large result
      pages scroll. The intrinsic size prevents below-the-fold cards from
@@ -17,14 +22,15 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 10px 12px;
+  padding: 16px 18px;
   border-bottom: 1px solid var(--border-hairline);
   background: var(--primary-bg-light);
-  gap: 12px;
+  gap: 16px;
 }
 
 @media (max-width: 768px) {
   .siteHeader {
+    padding: 12px;
     flex-direction: column;
     align-items: stretch;
     gap: 8px;
@@ -67,8 +73,17 @@
 }
 
 @media (max-width: 768px) {
+  .siteStats {
+    flex-wrap: wrap;
+  }
+
   .siteActions {
     justify-content: stretch;
+  }
+
+  .recordsHint {
+    width: 100%;
+    margin-left: 0;
   }
 
   .actionButton {
@@ -138,8 +153,40 @@
  * Only bites when it has to: a group with one capture is 180px and never
  * reaches the cap, which is most groups on a search page.
  */
+.recordsSection {
+  background: var(--window-bg);
+}
+
+.recordsHeading {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 12px 18px 8px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.recordsHeading h4 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.recordsHeading > span:not(.recordsHint) {
+  color: var(--accent-orange);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.recordsHint {
+  margin-left: auto;
+  color: var(--text-muted);
+  font-size: 10px;
+}
+
 .recordsList {
-  padding: 8px 12px;
+  padding: 12px 18px 16px;
   background: var(--window-bg);
 
   max-height: min(70vh, 34rem);
