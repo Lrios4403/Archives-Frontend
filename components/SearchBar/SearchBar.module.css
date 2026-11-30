@@ -17,6 +17,23 @@
   background-color: var(--window-bg);
 }
 
+.searchExamples {
+  margin: 12px 0 16px;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.searchExamplesLabel {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.searchExamples code {
+  color: var(--accent-orange);
+}
+
 .quickSearches {
   padding-top: 16px;
   border-top: 1px solid var(--border-darker);
