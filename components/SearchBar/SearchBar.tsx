@@ -35,7 +35,10 @@ export default async function SearchBar() {
           {/* Standardized search bar, shared with /warcs/search. */}
           <SharedSearchBar placeholder="Enter search terms..." contentTypes={contentTypes} />
 
-          {/* Quick search suggestions */}
+          <p className={styles.searchExamples}>
+            <span className={styles.searchExamplesLabel}>Examples:</span> <code>myspace.com</code>, <code>profile</code>, or <code>text/html</code>
+          </p>
+
           <div className={styles.quickSearches}>
             <p className={styles.quickSearchTitle}>🚀 Quick Searches:</p>
             <div className={styles.quickSearchButtons}>

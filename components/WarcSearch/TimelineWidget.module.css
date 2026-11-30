@@ -1,8 +1,8 @@
 .timelineWidget {
-  background: var(--input-bg);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--r-sm);
-  padding: 10px;
+  background: var(--window-bg);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--r);
+  padding: 14px 16px;
 }
 
 .timelineHeader {
@@ -15,7 +15,7 @@
 }
 
 .timelineTitle {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--text-primary);
   margin: 0;
@@ -117,8 +117,8 @@
 
 /* Updated bar styles for hierarchical layout */
 .bar {
-  width: 6px;
-  height: 50px;
+  width: 8px;
+  height: 58px;
   background: var(--text-muted);
   border-radius: var(--r-sm);
   text-decoration: none;
@@ -163,7 +163,7 @@
 
 /* Added day number styles */
 .dayNumber {
-  font-size: 8px;
+  font-size: 9px;
   color: var(--text-secondary);
   font-family: var(--font-mono);
   text-align: center;

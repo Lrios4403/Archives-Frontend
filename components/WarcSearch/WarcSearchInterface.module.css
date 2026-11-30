@@ -11,95 +11,101 @@
  */
 
 .searchContainer {
-  margin-bottom: 4rem;
+  margin-bottom: 3rem;
 }
 
 .searchContent {
   background-color: var(--window-bg);
-  padding: 1rem;
 }
 
 .searchHints {
-  margin-top: 24px;
-  padding: 1rem;
+  margin-top: 12px;
+  padding: 12px 14px;
   background: var(--bg-secondary);
   border: 1px solid var(--border-subtle);
   border-radius: var(--r);
   font-family: var(--font-mono);
-  transition: all 0.3s ease;
 }
 
 .hintsTitle {
-  margin: 0 0 0.5rem 0;
-  font-size: 0.9rem;
+  margin: 0 0 8px;
+  font-size: 0.8rem;
   color: var(--text-primary);
   font-family: var(--font-mono);
 }
 
 .hintsList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 5px 18px;
   margin: 0;
-  padding-left: 1.2rem;
-  font-size: 0.85rem;
+  padding: 0;
+  font-size: 0.75rem;
   color: var(--text-secondary);
-  line-height: 1.4;
-  list-style: none; /* we render our own ▸ marker via ::before */
+  line-height: 1.5;
+  list-style: none;
 }
 
 .hintsList li {
-  position: relative; /* anchor the ▸ ::before to each item (was escaping to the page's left edge) */
-  margin-bottom: 0.3rem;
+  position: relative;
+  padding-left: 14px;
 }
 
 .hintsList li::before {
   content: "▸";
   position: absolute;
-  left: -1.2rem;
+  left: 0;
   color: var(--accent-orange);
 }
 
 .hintsList code {
   background: var(--primary-bg);
-  padding: 2px 6px;
+  padding: 1px 4px;
   border-radius: var(--r-sm);
-  font-size: 10px;
+  font-size: 0.7rem;
   color: var(--accent-orange-light);
   border: 1px solid var(--border-subtle);
-  transition: all 0.2s ease;
 }
 
-.hintsList code:hover {
-  background: var(--accent-orange);
-  color: var(--primary-bg);
-}
-
-/* Mobile responsive adjustments */
-@media (max-width: 768px) {
-  .searchHints {
-    margin-top: 16px;
-    padding: 12px;
-  }
-}
-
-/* Added styles for current search display and loading states */
 .currentSearch {
-  margin-top: 0.5rem;
-  padding: 0.5rem;
-  background: var(--bg-tertiary);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin-top: 10px;
+  padding: 7px 10px;
+  background: var(--bg-secondary);
   border: 1px solid var(--border-subtle);
   border-radius: var(--r);
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.75rem;
 }
 
 .currentSearchLabel {
-  color: var(--text-secondary);
-  margin-right: 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .currentSearchQuery {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   color: var(--accent-orange);
   background: var(--primary-bg);
-  padding: 2px 6px;
+  padding: 3px 7px;
   border-radius: var(--r-sm);
   border: 1px solid var(--border-subtle);
+}
+
+@media (max-width: 600px) {
+  .searchContainer {
+    margin-bottom: 2rem;
+  }
+
+  .searchHints {
+    padding: 10px;
+  }
 }
