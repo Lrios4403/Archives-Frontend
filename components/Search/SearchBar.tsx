@@ -123,6 +123,7 @@ export default function SearchBar({
         <Input
           name="q"
           type="text"
+          aria-label="Search archived web content"
           placeholder={placeholder}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
@@ -159,8 +160,8 @@ export default function SearchBar({
         >
           {isPending ? "Searching..." : "Search"}
         </Button>
-        <span className="sr-only" aria-live="polite" aria-atomic="true">
-          {isPending ? "Search in progress" : ""}
+        <span className={styles.searchStatus} role="status" aria-live="polite" aria-atomic="true">
+          {isPending ? "Searching archives" : ""}
         </span>
       </div>
     </form>
